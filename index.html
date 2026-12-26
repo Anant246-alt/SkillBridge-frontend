@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Discover internships, explore career opportunities and build your future."
+    />
+    <title>SkillBridge | Find Your First Opportunity</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+  </head>
+  <body>
+    <!-- Navigation -->
+    <header class="site-header">
+      <nav class="navbar container">
+        <a href="#" class="logo">
+          <img src="images/skillbridge_logo.png" alt="SkillBridge" />
+        </a>
+
+        <button
+          class="menu-toggle"
+          id="menuToggle"
+          type="button"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+        >
+          <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <div class="nav-links">
+          <a href="#" class="active">Home</a>
+          <a href="#opportunities">Internships</a>
+          <a href="#categories">Find Jobs</a>
+          <a href="#companies">Companies</a>
+          <a href="#articles">Career Advice</a>
+        </div>
+
+        <div class="nav-actions">
+          <a href="#" class="login-link">Login</a>
+          <a href="#" class="btn btn-primary btn-small">Register</a>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <!-- Hero Section -->
+      <section class="hero">
+        <div class="container">
+          <div class="hero-content">
+            <span class="eyebrow">Find opputunities. Start your career.</span>
+
+            <h1>
+              Find Your First Opportunity. Build Your Future<span>.</span>
+            </h1>
+
+            <p class="hero-description">
+              Explore internships and entry-level jobs from top companies and
+              take the first step towards your dream career.
+            </p>
+
+            <form class="search-form" id="searchForm">
+              <div class="search-field">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input
+                  type="text"
+                  id="keyword"
+                  placeholder="Job title, company or keyword"
+                />
+              </div>
+
+              <div class="search-field">
+                <i class="fa-solid fa-location-dot"></i>
+                <input
+                  type="text"
+                  id="location"
+                  placeholder="City, state or remote"
+                />
+              </div>
+
+              <div class="search-field employment-field">
+                <i class="fa-regular fa-clock"></i>
+                <select id="jobType">
+                  <option value="">All opportunities</option>
+                  <option value="Internship">Internship</option>
+                  <option value="Full-time">Full-time</option>
+                  <option value="Part-time">Part-time</option>
+                </select>
+              </div>
+
+              <button type="submit" class="btn btn-primary search-button">
+                Search Opportunities
+                <i class="fa-solid fa-arrow-right"></i>
+              </button>
+            </form>
+
+            <div class="popular-searches">
+              <strong>Popular searches:</strong>
+              <a href="#opportunities" data-search="Web Developer"
+                >Web Development</a
+              >
+              <a href="#opportunities" data-search="UI/UX">UI/UX</a>
+              <a href="#opportunities" data-search="Data Science"
+                >Data Science</a
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Explore Opportunities -->
+      <section class="quick-explore section-tinted">
+        <div class="container">
+          <h2 class="section-heading">Explore Opportunities</h2>
+
+          <div class="filter-list">
+            <button class="filter-chip active" data-filter="all">
+              <i class="fa-solid fa-layer-group"></i> All Opportunities
+            </button>
+            <button class="filter-chip" data-filter="Internship">
+              <i class="fa-solid fa-briefcase"></i> Internship
+            </button>
+            <button class="filter-chip" data-filter="Remote">
+              <i class="fa-solid fa-house-laptop"></i> Remote Internship
+            </button>
+            <button class="filter-chip" data-filter="Full-time">
+              <i class="fa-solid fa-building"></i> Full-time
+            </button>
+            <button class="filter-chip" data-filter="Part-time">
+              <i class="fa-regular fa-clock"></i> Part-time
+            </button>
+            <button class="filter-chip" data-filter="Work from home">
+              <i class="fa-solid fa-wifi"></i> Work From Home
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Featured Opportunities -->
+      <section class="featured-section section-tinted" id="opportunities">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <h2 class="section-heading">Featured Internship Opportunities</h2>
+              <p class="section-description">
+                Discover opportunities that match your skills and interests.
+              </p>
+            </div>
+            <a href="#opportunities" class="view-all">
+              View All <i class="fa-solid fa-arrow-right"></i>
+            </a>
+          </div>
+
+          <div class="internship-list" id="internshipList">
+            <div class="internship-list" id="internshipList">
+              <p id="internshipLoading">Loading internships...</p>
+
+              <p class="empty-state" id="emptyState" hidden>
+                No matching opportunities found. Try another search.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Categories -->
+      <section class="categories-section" id="categories">
+        <div class="container">
+          <h2 class="section-heading">Explore Jobs by Category</h2>
+
+          <div class="category-grid">
+            <a
+              href="#opportunities"
+              class="category-card"
+              data-search="IT Software"
+            >
+              <span class="category-icon purple"
+                ><i class="fa-solid fa-code"></i
+              ></span>
+              <span
+                ><strong>IT & Software</strong
+                ><small>120+ opportunities</small></span
+              >
+            </a>
+
+            <a href="#opportunities" class="category-card" data-search="Design">
+              <span class="category-icon blue"
+                ><i class="fa-solid fa-pen-ruler"></i
+              ></span>
+              <span
+                ><strong>Design & Creative</strong
+                ><small>85+ opportunities</small></span
+              >
+            </a>
+
+            <a
+              href="#opportunities"
+              class="category-card"
+              data-search="Marketing"
+            >
+              <span class="category-icon pink"
+                ><i class="fa-solid fa-bullhorn"></i
+              ></span>
+              <span
+                ><strong>Marketing</strong
+                ><small>90+ opportunities</small></span
+              >
+            </a>
+
+            <a
+              href="#opportunities"
+              class="category-card"
+              data-search="Finance"
+            >
+              <span class="category-icon orange"
+                ><i class="fa-solid fa-chart-pie"></i
+              ></span>
+              <span
+                ><strong>Finance & Accounting</strong
+                ><small>60+ opportunities</small></span
+              >
+            </a>
+
+            <a
+              href="#opportunities"
+              class="category-card"
+              data-search="Business"
+            >
+              <span class="category-icon green"
+                ><i class="fa-solid fa-chart-line"></i
+              ></span>
+              <span
+                ><strong>Business Development</strong
+                ><small>75+ opportunities</small></span
+              >
+            </a>
+
+            <a
+              href="#opportunities"
+              class="category-card"
+              data-search="Human Resources"
+            >
+              <span class="category-icon violet"
+                ><i class="fa-solid fa-users"></i
+              ></span>
+              <span
+                ><strong>Human Resources</strong
+                ><small>50+ opportunities</small></span
+              >
+            </a>
+
+            <a
+              href="#opportunities"
+              class="category-card"
+              data-search="Content"
+            >
+              <span class="category-icon yellow"
+                ><i class="fa-solid fa-file-lines"></i
+              ></span>
+              <span
+                ><strong>Content & Writing</strong
+                ><small>65+ opportunities</small></span
+              >
+            </a>
+
+            <a
+              href="#opportunities"
+              class="category-card"
+              data-search="Customer Support"
+            >
+              <span class="category-icon teal"
+                ><i class="fa-solid fa-headset"></i
+              ></span>
+              <span
+                ><strong>Customer Service</strong
+                ><small>40+ opportunities</small></span
+              >
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Companies -->
+      <section class="companies-section section-tinted" id="companies">
+        <div class="container">
+          <h2 class="section-heading">
+            Explore Opportunities at Top Companies
+          </h2>
+
+          <div class="company-grid">
+            <a href="#opportunities" class="company-card">
+              <span class="company-logo logo-blue">TN</span>
+              <strong>TechNova</strong>
+              <small>Technology</small>
+              <span class="company-openings">12 open opportunities</span>
+            </a>
+
+            <a href="#opportunities" class="company-card">
+              <span class="company-logo logo-purple">PC</span>
+              <strong>PixelCraft</strong>
+              <small>Design & Creative</small>
+              <span class="company-openings">8 open opportunities</span>
+            </a>
+
+            <a href="#opportunities" class="company-card">
+              <span class="company-logo logo-orange">DS</span>
+              <strong>DataSphere</strong>
+              <small>Data Analytics</small>
+              <span class="company-openings">10 open opportunities</span>
+            </a>
+
+            <a href="#opportunities" class="company-card">
+              <span class="company-logo logo-green">GW</span>
+              <strong>GrowthWorks</strong>
+              <small>Marketing</small>
+              <span class="company-openings">6 open opportunities</span>
+            </a>
+
+            <a href="#opportunities" class="company-card">
+              <span class="company-logo logo-pink">CN</span>
+              <strong>CodeNest</strong>
+              <small>Software Development</small>
+              <span class="company-openings">9 open opportunities</span>
+            </a>
+
+            <a href="#opportunities" class="company-card">
+              <span class="company-logo logo-teal">NX</span>
+              <strong>NextGen</strong>
+              <small>Digital Solutions</small>
+              <span class="company-openings">5 open opportunities</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Steps -->
+      <section class="steps-section">
+        <div class="container">
+          <h2 class="section-heading">
+            Start Your Career in Three Simple Steps
+          </h2>
+
+          <div class="steps-grid">
+            <div class="step-item">
+              <span class="step-icon"
+                ><i class="fa-regular fa-compass"></i
+              ></span>
+              <div>
+                <h3>Discover</h3>
+                <p>
+                  Explore opportunities that match your skills and interests.
+                </p>
+              </div>
+            </div>
+
+            <div class="step-item">
+              <span class="step-icon"
+                ><i class="fa-regular fa-paper-plane"></i
+              ></span>
+              <div>
+                <h3>Apply</h3>
+                <p>Submit your application and take your first step.</p>
+              </div>
+            </div>
+
+            <div class="step-item">
+              <span class="step-icon"
+                ><i class="fa-solid fa-arrow-trend-up"></i
+              ></span>
+              <div>
+                <h3>Grow</h3>
+                <p>Gain experience, develop skills and build your career.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Career Articles -->
+      <section class="articles-section section-tinted" id="articles">
+        <div class="container">
+          <h2 class="section-heading">
+            Prepare Yourself for Your Next Opportunity
+          </h2>
+
+          <div class="article-grid">
+            <article class="article-card">
+              <img src="images/ca1.webp" alt="Resume Making Guidance" />
+              <div class="article-content">
+                <span class="article-category">CAREER DEVELOPMENT</span>
+                <h3>How to Build a Resume That Gets Noticed</h3>
+                <p>
+                  Learn how to create a professional resume that highlights your
+                  skills and achievements.
+                </p>
+                <a href="#articles" class="read-more"
+                  >Read More <i class="fa-solid fa-arrow-right"></i
+                ></a>
+              </div>
+            </article>
+
+            <article class="article-card">
+              <img src="images/ca2.webp" alt="Interview Tips" />
+              <div class="article-content">
+                <span class="article-category">INTERVIEW TIPS</span>
+                <h3>Prepare Yourself for Your First Interview</h3>
+                <p>
+                  Discover practical tips to improve your confidence and make a
+                  great first impression.
+                </p>
+                <a href="#articles" class="read-more"
+                  >Read More <i class="fa-solid fa-arrow-right"></i
+                ></a>
+              </div>
+            </article>
+
+            <article class="article-card">
+              <img src="images/ca3.webp" alt="Learning Skills" />
+              <div class="article-content">
+                <span class="article-category">LEARNING & SKILLS</span>
+                <h3>Essential Skills Every Student Should Learn</h3>
+                <p>
+                  Explore the skills that can help you become job-ready and
+                  stand out from the crowd.
+                </p>
+                <a href="#articles" class="read-more"
+                  >Read More <i class="fa-solid fa-arrow-right"></i
+                ></a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- CTA -->
+      <section class="cta-section">
+        <div class="container">
+          <div class="cta-content">
+            <div>
+              <h2>Your Career Journey Starts Here.</h2>
+              <p>Take the next step towards your dream career today.</p>
+            </div>
+
+            <div class="cta-actions">
+              <a href="#opportunities" class="btn btn-light"
+                >Explore Opportunities</a
+              >
+              <a href="#" class="btn btn-primary">Create Your Account</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a href="#" class="logo">
+              <img src="images/skillbridge_logo.png" alt="" />
+            </a>
+            <p>
+              Connecting students with meaningful opportunities to learn, grow
+              and build successful careers.
+            </p>
+          </div>
+
+          <div class="footer-column">
+            <h3>For Candidates</h3>
+            <a href="#opportunities">Browse Internships</a>
+            <a href="#categories">Browse Jobs</a>
+            <a href="#articles">Career Advice</a>
+            <a href="#">Resume Resources</a>
+          </div>
+
+          <div class="footer-column">
+            <h3>For Employers</h3>
+            <a href="#">Post an Opportunity</a>
+            <a href="#">Browse Candidates</a>
+            <a href="#">Employer Login</a>
+          </div>
+
+          <div class="footer-column">
+            <h3>Company</h3>
+            <a href="#">About Us</a>
+            <a href="#">Contact</a>
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms & Conditions</a>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>© 2026 SkillBridge. All rights reserved.</p>
+
+          <div class="social-links">
+            <a href="#" aria-label="LinkedIn"
+              ><i class="fa-brands fa-linkedin-in"></i
+            ></a>
+            <a href="#" aria-label="Twitter"
+              ><i class="fa-brands fa-x-twitter"></i
+            ></a>
+            <a href="#" aria-label="Instagram"
+              ><i class="fa-brands fa-instagram"></i
+            ></a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/index.js"></script>
+  </body>
+</html>
