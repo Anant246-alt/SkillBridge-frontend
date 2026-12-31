@@ -1377,3 +1377,230 @@ img {
     transition: none !important;
   }
 }
+
+
+/* Internship header actions */
+.internship-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+}
+
+/* Modal overlay */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.25rem;
+    background: rgb(36 36 59 / 55%);
+    backdrop-filter: blur(0.25rem);
+}
+
+.modal-overlay[hidden] {
+    display: none;
+}
+
+/* Modal container */
+.modal-container {
+    width: min(100%, 42rem);
+    max-height: calc(100vh - 2.5rem);
+    overflow-y: auto;
+    border: 0.0625rem solid var(--line);
+    border-radius: var(--radius-large);
+    padding: 1.75rem;
+    background: var(--white);
+    box-shadow: var(--shadow-raised);
+    animation: modalAppear 180ms ease;
+}
+
+/* Modal opening animation */
+@keyframes modalAppear {
+    from {
+        opacity: 0;
+        transform: translateY(0.75rem) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Modal heading */
+.modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.75rem;
+}
+
+.modal-header h2 {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    margin: 0;
+    color: var(--ink);
+    font-size: 1.4rem;
+    font-weight: 750;
+}
+
+.modal-header h2 i {
+    color: var(--brand);
+}
+
+.modal-close {
+    display: grid;
+    width: 2.5rem;
+    height: 2.5rem;
+    flex: 0 0 auto;
+    place-items: center;
+    border: 0;
+    border-radius: var(--radius-small);
+    background: transparent;
+    color: var(--muted);
+    font-size: 1.4rem;
+    transition: background var(--ease), color var(--ease);
+}
+
+.modal-close:hover {
+    background: var(--brand-soft);
+    color: var(--brand);
+}
+
+/* Form layout */
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem 1rem;
+}
+
+.form-group {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 0.45rem;
+}
+
+.form-group label {
+    color: var(--ink);
+    font-size: 0.875rem;
+    font-weight: 650;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    min-height: 2.85rem;
+    border: 0.0625rem solid #dcdce8;
+    border-radius: var(--radius-small);
+    padding: 0.7rem 0.85rem;
+    outline: none;
+    background: var(--white);
+    color: var(--ink);
+    font-size: 0.875rem;
+    transition: border-color var(--ease), box-shadow var(--ease);
+}
+
+.form-group input::placeholder {
+    color: #a0a1b0;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: var(--brand);
+    box-shadow: 0 0 0 0.2rem rgb(98 84 217 / 10%);
+}
+
+/* Modal buttons */
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    margin-top: 1.75rem;
+    padding-top: 1.25rem;
+    border-top: 0.0625rem solid var(--line);
+}
+
+/* Prevent background scrolling while modal is open */
+body.modal-open {
+    overflow: hidden;
+}
+
+/* Responsive modal */
+@media (max-width: 576px) {
+    .internship-header-actions {
+        width: 100%;
+        align-items: stretch;
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+
+    .internship-header-actions .btn {
+        width: 100%;
+    }
+
+    .modal-container {
+        padding: 1.25rem;
+    }
+
+    .modal-header h2 {
+        font-size: 1.15rem;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .modal-actions {
+        flex-direction: column-reverse;
+    }
+
+    .modal-actions .btn {
+        width: 100%;
+    }
+}
+
+
+/* Internship card edit and delete buttons */
+
+.card-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.card-action-btn {
+    display: grid;
+    width: 2.5rem;
+    height: 2.5rem;
+    place-items: center;
+    border: 0.0625rem solid var(--line);
+    border-radius: var(--radius-small);
+    background: var(--white);
+    color: var(--ink);
+    transition: all var(--ease);
+}
+
+.edit-btn:hover {
+    border-color: var(--brand);
+    background: var(--brand-soft);
+    color: var(--brand);
+}
+
+.delete-btn:hover {
+    border-color: #f2caca;
+    background: #fff0f0;
+    color: #d93636;
+}
+
+@media (max-width: 768px) {
+    .card-actions {
+        grid-column: 1 / -1;
+        grid-row: 3;
+    }
+}

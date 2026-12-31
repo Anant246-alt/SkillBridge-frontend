@@ -156,19 +156,25 @@
                 Discover opportunities that match your skills and interests.
               </p>
             </div>
-            <a href="#opportunities" class="view-all">
-              View All <i class="fa-solid fa-arrow-right"></i>
-            </a>
+
+            <div class="internship-header-actions">
+              <button type="button" class="btn btn-primary" id="openAddModal">
+                <i class="fa-solid fa-plus"></i>
+                Add Internship
+              </button>
+
+              <a href="#opportunities" class="view-all">
+                View All <i class="fa-solid fa-arrow-right"></i>
+              </a>
+            </div>
           </div>
 
           <div class="internship-list" id="internshipList">
-            <div class="internship-list" id="internshipList">
-              <p id="internshipLoading">Loading internships...</p>
+            <p id="internshipLoading">Loading internships...</p>
 
-              <p class="empty-state" id="emptyState" hidden>
-                No matching opportunities found. Try another search.
-              </p>
-            </div>
+            <p class="empty-state" id="emptyState" hidden>
+              No matching opportunities found. Try another search.
+            </p>
           </div>
         </div>
       </section>
@@ -461,6 +467,101 @@
         </div>
       </section>
     </main>
+
+    <!-- Add / Edit Internship Modal -->
+    <div class="modal-overlay" id="internshipModal" hidden>
+      <div
+        class="modal-container"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modalTitle"
+      >
+        <div class="modal-header">
+          <h2 id="modalTitle">
+            <i class="fa-solid fa-plus-circle"></i>
+            Add New Internship
+          </h2>
+
+          <button
+            type="button"
+            class="modal-close"
+            id="closeModal"
+            aria-label="Close modal"
+          >
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <form id="internshipForm">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="internshipTitle">Internship Title *</label>
+              <input
+                type="text"
+                id="internshipTitle"
+                placeholder="e.g. Frontend Developer Intern"
+                required
+                minlength="2"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="internshipCompany">Company *</label>
+              <input
+                type="text"
+                id="internshipCompany"
+                placeholder="e.g. Infosys"
+                required
+                minlength="2"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="internshipLocation">Location *</label>
+              <input
+                type="text"
+                id="internshipLocation"
+                placeholder="e.g. Pune / Remote"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="internshipDuration">Duration *</label>
+              <input
+                type="text"
+                id="internshipDuration"
+                placeholder="e.g. 3 months"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="internshipType">Internship Type *</label>
+              <select id="internshipType" required>
+                <option value="">Select type</option>
+                <option value="Internship">Internship</option>
+                <option value="Remote Internship">Remote Internship</option>
+                <option value="Full-time">Full-time</option>
+                <option value="Part-time">Part-time</option>
+                <option value="Hybrid">Hybrid</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="modal-actions">
+            <button type="button" class="btn btn-outline" id="cancelModal">
+              Cancel
+            </button>
+
+            <button type="submit" class="btn btn-primary" id="submitInternship">
+              <i class="fa-solid fa-plus"></i>
+              Add Internship
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
 
     <!-- Footer -->
     <footer class="site-footer">
