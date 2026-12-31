@@ -108,5 +108,92 @@ Internship records are stored in an in-memory array. Changes are temporary and r
 
 This task gave me practical experience building REST APIs, handling JSON data, implementing CRUD operations, and testing endpoints with Postman.
 
+## Task 3: CRUD Application with MongoDB
+
+### Overview
+SkillBridge is now connected to MongoDB Atlas through a Node.js and Express backend. Users can add, view, update, and delete internship opportunities through the frontend. All internship records are stored in the database and remain available after restarting the server.
+
+### Technologies Used
+- HTML
+- CSS
+- JavaScript
+- Node.js
+- Express.js
+- MongoDB Atlas
+- Mongoose
+- Postman
+
+### Database Schema
+An Internship schema was created using Mongoose with the following fields:
+
+| Field | Description |
+|---|---|
+| title | Internship title |
+| company | Company name |
+| location | Internship location |
+| duration | Internship duration |
+| type | Type of internship |
+| createdAt | Record creation date |
+| updatedAt | Last update date |
+
+### API Endpoints
+
+| Method | Endpoint | Description |
+| GET | `/api/internships` | Retrieve all internships |
+| POST | `/api/internships` | Add a new internship |
+| PUT | `/api/internships/:id` | Update an internship |
+| DELETE | `/api/internships/:id` | Delete an internship |
+
+### Input Validation
+- All required fields must be provided.
+- Title and company names must contain at least two characters.
+- Empty or invalid input is rejected by the API.
+- Mongoose schema validation is enabled.
+
+### Frontend Integration
+The SkillBridge frontend communicates with the Express API using JavaScript Fetch API.
+
+Users can:
+- View internship opportunities.
+- Add new internship records.
+- Edit existing internship details.
+- Delete internship records.
+- Search and filter internship opportunities.
+
+### Database Persistence
+Internship records are stored in MongoDB Atlas. The application was tested by restarting the backend server, and the previously saved records remained available.
+
+### How to Run the Project
+
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/Anant246-alt/SkillBridge-frontend.git
+   ```
+
+2. Open the project folder:
+   ```bash
+   cd SkillBridge-frontend
+   ```
+
+3. Install dependencies:
+   ```bash
+   npm install
+   ```
+
+4. Create a `.env` file in the project root and add your own MongoDB connection string:
+   ```env
+   PORT=5000
+   MONGODB_URI=your_mongodb_connection_string
+   ```
+
+5. Start the backend:
+   ```bash
+   npm run dev
+   ```
+
+6. Open `index.html` using VS Code Live Server to access the frontend.
+
+**Note:** Keep your `.env` file private. Do not upload database credentials to GitHub.
+
 ## Author
 **Anant Bhatt**
